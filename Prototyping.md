@@ -2,6 +2,8 @@
 
 ## Concept 1
 
+My goal is to be able to generate the following static HTML and JS files from some starting YAML.
+
 **HTML**
 ```html
 <div id="Game"></div>
