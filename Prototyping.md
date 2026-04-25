@@ -1,6 +1,6 @@
 # Static site generation
 
-## Concept example
+## Concept 1
 
 **HTML**
 ```html
