@@ -47,51 +47,105 @@ Game:
 
 **JS**
 ```javascript
-function load_Game() {
-  let game = {
-    element: document.querySelector("#Game"),
-    states: {},
-    events: {},
-  };
-  game.element.innerHTML = '<div id="View$StartScreen"></div>';
+/* wisdom.js library */
 
-  load_View$StartScreen(game);
+function createIntState(initialValue, data) {
+  var state = initialValue;
+  var stateId = crypto.randomUUID();
+
+  var subscribe = (callback) => {
+    document.addEventListener(stateId, (e) => {
+      callback(e.detail.newValue);
+    });
+  }
+
+  var mutate = (mutation) => {
+    let newState = mutation(state);
+    if (Object.hasOwn(data, "minimum") && newState < data.minimum) {
+      return;
+    }
+    if (Object.hasOwn(data, "maximum") && newState > data.maximum) {
+      return;
+    }
+
+    let oldState = state;
+    state = newState;
+
+    document.dispatchEvent(new CustomEvent(stateId, {
+      detail: {
+        newValue: state,
+        oldValue: oldState
+      }
+    }));
+  }
+
+  return [subscribe, mutate];
+}
+
+function stateSubscribe(state, callback) {
+  state[0](callback);
+}
+
+function stateMutate(state, mutation) {
+  state[1](mutation);
+}
+
+/* end of wisdom.js library */
+
+
+
+function load_Game() {
+  let slf = {
+    element: document.querySelector("#Game"),
+    states: Object.create(null),
+    events: Object.create(null),
+  };
+  slf.element.innerHTML = '<div id="View$StartScreen"></div>';
+
+  // States
+  slf.states.count = createIntState(0, {
+    minimum: 0,
+    maximum: 15
+  });
+
+  load_View$StartScreen(slf);
 }
 
 function load_View$StartScreen(parent) {
-  let view = {
+  let slf = {
     element: parent.element.querySelector("#View\\$StartScreen"),
-    states: {},
-    events: {},
+    states: Object.create(parent.states),
+    events: Object.create(parent.events),
   };
-  view.element.innerHTML = '<button id="Button$1">Start Game</button><p id="Text$1">0</p>';
+  slf.element.innerHTML = '<button id="Button$1"></button><p id="Text$1"></p>';
 
-  load_Buttom$1(view);
-  load_Text$1(view);
+  load_Buttom$1(slf);
+  load_Text$1(slf);
 }
 
 function load_Buttom$1(parent) {
-  let button = {
+  let slf = {
     element: parent.element.querySelector("#Button\\$1"),
-    states: {},
-    events: {},
+    states: Object.create(parent.states),
+    events: Object.create(parent.events),
   };
+  slf.element.innerHTML = "Start Game";
 
-  button.element.onclick = function() {
-    document.dispatchEvent(new Event("increment"));
+  slf.element.onclick = function() {
+    stateMutate(slf.states.count, (v) => v + 1);
   };
 }
 
 function load_Text$1(parent) {
-  let text = {
+  let slf = {
     element: parent.element.querySelector("#Text\\$1"),
-    states: {},
-    events: {},
+    states: Object.create(parent.states),
+    events: Object.create(parent.events),
   };
-  let value = 0;
+  slf.element.innerHTML = 0;
 
-  document.addEventListener("increment", (e) => {
-    text.element.innerHTML = ++value;
+  stateSubscribe(slf.states.count, (v) => {
+    slf.element.innerHTML = v;
   });
 }
 
