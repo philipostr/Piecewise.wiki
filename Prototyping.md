@@ -6,6 +6,7 @@ My goal is to be able to generate the following static HTML and JS files from so
 
 <details>
 <summary>HTML and JS</summary>
+
 **HTML**
 ```html
 <div id="Game"></div>
