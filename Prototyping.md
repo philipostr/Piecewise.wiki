@@ -2,10 +2,43 @@
 
 ## Concept 1
 
-My goal is to be able to generate the following static HTML and JS files from some starting YAML.
+My goal is to be able to take the starting YAML, and generate static HTML and JS files with equivalent functionality to the manually-written code (which I created as a template for what the result should probably resemble).
 
 <details>
-<summary>HTML and JS</summary>
+<summary>Source YAML</summary>
+
+```yaml
+Game:
+  states:
+    - int:
+        id: count
+        initialValue: 0
+        data:
+          minimum: 0
+          maximum: 15
+  pieces:
+    - View:
+        id: StartScreen
+        pieces:
+          - Button:
+              id: 1
+              data:
+                text: |
+                  "Start Game"
+                onclick: |
+                  $count=$ count + 1;
+          - Text:
+              id: 1
+              data:
+                text: |
+                  $count$
+
+```
+
+</details>
+
+<details>
+<summary>Target HTML and JS</summary>
 
 **HTML**
 ```html
@@ -64,4 +97,5 @@ function load_Text$1(parent) {
 
 load_Game();
 ```
+
 </details>
