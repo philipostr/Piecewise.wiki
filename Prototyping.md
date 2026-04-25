@@ -4,6 +4,8 @@
 
 My goal is to be able to generate the following static HTML and JS files from some starting YAML.
 
+<details>
+<summary>HTML and JS</summary>
 **HTML**
 ```html
 <div id="Game"></div>
@@ -61,3 +63,4 @@ function load_Text$1(parent) {
 
 load_Game();
 ```
+</details>
