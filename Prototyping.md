@@ -2,7 +2,7 @@
 
 ## Concept 1
 
-My goal is to be able to take the starting YAML, and generate static HTML and JS files with equivalent functionality to the manually-written code (which I created as a template for what the result should probably resemble).
+My goal is to be able to take the starting YAML, and generate static HTML and JS files with equivalent functionality to the manually-written target code (which I created as a template for what the result should probably resemble).
 
 <details>
 <summary>Source YAML</summary>
