@@ -312,3 +312,252 @@ function load_Game() {
 </details>
 
 The formatting of the generated JS could be better, but it doesn't matter practically because this is the final result, and it doesn't need to be readable. This is similar to how an executable is (generally) just unreadable binary; it just doesn't matter, as long as it works and runs properly.
+
+To try something much more complex, but which we still have the means to accomplish, I wanted to create an extremely basic calculator. It's very weird and clunky, but it works.
+
+<details>
+<summary>Calculator YAML</summary>
+
+```yaml
+states:
+  - int:
+      id: left
+      initialValue: 0
+      data:
+  - int:
+      id: right
+      initialValue: 0
+      data:
+  - int:
+      id: op
+      initialValue: 0
+      data:
+  - int:
+      id: result
+      initialValue: 0
+      data:
+
+data:
+pieces:
+  - Button:
+      id: 0
+      data:
+        text: |
+          bind
+          "0"
+        onclick: |
+          callback
+          if ($op == 0) {
+            $>left * 10 + 0
+          } else {
+            $>right * 10 + 0
+          }
+  - Button:
+      id: 1
+      data:
+        text: |
+          bind
+          "1"
+        onclick: |
+          callback
+          if ($op == 0) {
+            $>left * 10 + 1
+          } else {
+            $>right * 10 + 1
+          }
+  - Button:
+      id: 2
+      data:
+        text: |
+          bind
+          "2"
+        onclick: |
+          callback
+          if ($op == 0) {
+            $>left * 10 + 2
+          } else {
+            $>right * 10 + 2
+          }
+  - Button:
+      id: 3
+      data:
+        text: |
+          bind
+          "3"
+        onclick: |
+          callback
+          if ($op == 0) {
+            $>left * 10 + 3
+          } else {
+            $>right * 10 + 3
+          }
+  - Button:
+      id: 4
+      data:
+        text: |
+          bind
+          "4"
+        onclick: |
+          callback
+          if ($op == 0) {
+            $>left * 10 + 4
+          } else {
+            $>right * 10 + 4
+          }
+  - Button:
+      id: 5
+      data:
+        text: |
+          bind
+          "5"
+        onclick: |
+          callback
+          if ($op == 0) {
+            $>left * 10 + 5
+          } else {
+            $>right * 10 + 5
+          }
+  - Button:
+      id: 6
+      data:
+        text: |
+          bind
+          "6"
+        onclick: |
+          callback
+          if ($op == 0) {
+            $>left * 10 + 6
+          } else {
+            $>right * 10 + 6
+          }
+  - Button:
+      id: 7
+      data:
+        text: |
+          bind
+          "7"
+        onclick: |
+          callback
+          if ($op == 0) {
+            $>left * 10 + 7
+          } else {
+            $>right * 10 + 7
+          }
+  - Button:
+      id: 8
+      data:
+        text: |
+          bind
+          "8"
+        onclick: |
+          callback
+          if ($op == 0) {
+            $>left * 10 + 8
+          } else {
+            $>right * 10 + 8
+          }
+  - Button:
+      id: 9
+      data:
+        text: |
+          bind
+          "9"
+        onclick: |
+          callback
+          if ($op == 0) {
+            $>left * 10 + 9
+          } else {
+            $>right * 10 + 9
+          }
+  - Button:
+      id: plus
+      data:
+        text: |
+          bind
+          "+"
+        onclick: |
+          callback
+          $>op: 1
+  - Button:
+      id: minus
+      data:
+        text: |
+          bind
+          "-"
+        onclick: |
+          callback
+          $>op: 2
+  - Button:
+      id: mult
+      data:
+        text: |
+          bind
+          "*"
+        onclick: |
+          callback
+          $>op: 3
+  - Button:
+      id: div
+      data:
+        text: |
+          bind
+          "/"
+        onclick: |
+          callback
+          $>op: 4
+  - Button:
+      id: eq
+      data:
+        text: |
+          bind
+          "="
+        onclick: |
+          callback
+          if ($op == 1) {
+            $>result: $left + $right
+          } else if ($op == 2) {
+            $>result: $left - $right
+          } else if ($op == 3) {
+            $>result: $left * $right
+          } else if ($op == 4) {
+            $>result: $left / $right
+          }
+  - Text:
+      id: left
+      data:
+        text: |
+          bind
+          $<left
+  - Text:
+      id: op
+      data:
+        text: |
+          bind
+          if ($<op == 0) {
+            return "";
+          } else if ($<op == 1) {
+            return "+";
+          } else if ($<op == 2) {
+            return "-";
+          } else if ($<op == 3) {
+            return "*";
+          } else if ($<op == 4) {
+            return "/";
+          }
+  - Text:
+      id: right
+      data:
+        text: |
+          bind
+          $<right
+  - Text:
+      id: eq
+      data:
+        text: |
+          bind
+          "= " + $<result
+```
+
+</details>
+
+> <img width="894" height="424" alt="{7CF66F84-D01F-49DF-97AA-01EBA0047D10}" src="https://github.com/user-attachments/assets/b1457a4f-7164-442c-98cf-8ea91f4b4f7c" />
