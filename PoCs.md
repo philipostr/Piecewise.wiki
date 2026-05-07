@@ -153,3 +153,162 @@ load_Game();
 ```
 
 </details>
+
+### Results
+
+In [`99376e8`](https://github.com/philipostr/Piecewise/commit/99376e8d3efb9d8f96aeaf6a5b0751e3b353dc02), a PoC of the `wisdom` crate was created. It is extremely basic: only buttons and text components, only int states, no styling, no complex container components, only the most minimal settings. But it worked as a fantastic starting point for what game configs and compilation to pure SSG could look like.
+
+**The following is what the final code looked like**
+
+<details>
+<summary>Source YAML</summary>
+
+```yaml
+states:
+  - int:
+      id: count
+      initialValue: 0
+      data:
+        minimum: 0
+        maximum: 15
+
+data:
+pieces:
+  - View:
+      id: StartScreen
+      data:
+      pieces:
+        - Button:
+            id: 1
+            data:
+              text: |
+                bind
+                return "Start Game";
+              onclick: |
+                callback
+                $>count + 1
+        - Text:
+            id: 1
+            data:
+              text: |
+                bind
+                return $<count;
+```
+
+</details>
+
+<details>
+<summary>Target HTML and JS</summary>
+
+**HTML**
+```html
+<div id="Game"></div>
+```
+
+**JS**
+```javascript
+import * as State from './wisdom-js/state.js';
+
+load_Game();
+function load_Game() {
+    let slf = {
+        element: document.querySelector("#Game"),
+        states: Object.create(null),
+        events: Object.create(null),
+    };
+
+    // States
+    slf.states.count = State.createInt(0, {
+        minimum: 0,
+        maximum: 15
+    })
+
+    // Events
+    
+
+    // Children
+    slf.element.innerHTML = "<div id=\"View$StartScreen\"></div>";
+    load_View$StartScreen(slf);
+}function load_View$StartScreen(parent) {
+    let slf = {
+        element: document.querySelector("#View\\$StartScreen"),
+        states: Object.create(parent.states),
+        events: Object.create(parent.events),
+    };
+
+    // States
+    
+
+    // Events
+    
+
+    // State subscriptions
+    
+
+    // Data initializations
+    
+
+    // Children
+    slf.element.innerHTML = "<button id=\"Button$1\"></button><p id=\"Text$1\"></p>";
+    load_Button$1(slf);
+    load_Text$1(slf);
+}function load_Button$1(parent) {
+    let slf = {
+        element: document.querySelector("#Button\\$1"),
+        states: Object.create(parent.states),
+        events: Object.create(parent.events),
+    };
+
+    // States
+    
+
+    // Events
+    
+
+    // State subscriptions
+    
+
+    // Data initializations
+    slf.element.innerHTML = (() => {
+        return "Start Game";
+    })();
+    slf.element.onclick = () => {
+        State.mutate(slf.states.count, (count) =>
+            count + 1
+        );
+    }
+
+    // Children
+    
+}function load_Text$1(parent) {
+    let slf = {
+        element: document.querySelector("#Text\\$1"),
+        states: Object.create(parent.states),
+        events: Object.create(parent.events),
+    };
+
+    // States
+    
+
+    // Events
+    
+
+    // State subscriptions
+    State.subscribe(slf.states.count, (count) => {
+        slf.element.innerHTML = (() => {
+            return count;
+        })();
+    });
+
+    // Data initializations
+    slf.element.innerHTML = (() => {
+        return State.snapshot(slf.states.count);
+    })();
+
+    // Children
+    
+}
+```
+</details>
+
+The formatting of the generated JS could be better, but it doesn't matter practically because this is the final result, and it doesn't need to be readable. This is similar to how an executable is (generally) just unreadable binary; it just doesn't matter, as long as it works and runs properly.
