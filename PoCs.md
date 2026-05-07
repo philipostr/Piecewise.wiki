@@ -1,6 +1,23 @@
 # Static site generation
 
-## Concept 1
+## Concept 2 - Container pieces
+
+We have the simple pieces of buttons and text, but we need a way to group them. Whether it be to create grid-like systems, swapping systems, or even repeat generation systems, we should support it.
+
+The pieces I want to create for this PoC:
+- Section
+- View (it already exists, I just need to properly implement it)
+- Grid
+
+This will require some CSS stuff too. I won't add more than necessary, but _something_ will have to be there.
+
+
+
+---
+
+
+
+## Concept 1 - Minimal config language
 
 My goal is to be able to take the starting YAML, and generate static HTML and JS files with equivalent functionality to the manually-written target code (which I created as a template for what the result should probably resemble).
 
