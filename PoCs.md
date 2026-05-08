@@ -11,6 +11,68 @@ The pieces I want to create for this PoC:
 
 This will require some CSS stuff too. I won't add more than necessary, but _something_ will have to be there.
 
+<details>
+<summary>Goal YAML for View and Section</summary>
+
+```yaml
+states:
+  - int:
+      id: order
+      initialValue: 0
+      data:
+        minimum: 0
+        maximum: 1
+
+data:
+pieces:
+  - View:
+      id: 1
+      data:
+        - index: |
+            bind
+            $<order
+      pieces:
+        - Section:
+            id: 1
+            data:
+            pieces:
+              - Text:
+                  id: 1
+                  data:
+                    text: |
+                      bind
+                      "I'm on top!"
+              - Button:
+                  id: 1
+                  data:
+                    text: |
+                      bind
+                      "Click to swap"
+                    onclick: |
+                      callback
+                      $>order: 1
+        - Section:
+            id: 2
+            data:
+            pieces:
+              - Button:
+                  id: 2
+                  data:
+                    text: |
+                      bind
+                      "Click to swap"
+                    onclick: |
+                      callback
+                      $>order: 0
+              - Text:
+                  id: 2
+                  data:
+                    text: |
+                      bind
+                      "I'm on the bottom!"
+```
+
+</details>
 
 
 ---
