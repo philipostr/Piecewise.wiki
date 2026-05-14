@@ -28,9 +28,9 @@ pieces:
   - View:
       id: 1
       data:
-        - index: |
-            bind
-            $<order
+        index: |
+          bind
+          $<order
       pieces:
         - Section:
             id: 1
