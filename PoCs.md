@@ -7,9 +7,7 @@ We have the simple pieces of buttons and text, but we need a way to group them. 
 The pieces I want to create for this PoC:
 - Section
 - View (it already exists, I just need to properly implement it)
-- Grid
-
-This will require some CSS stuff too. I won't add more than necessary, but _something_ will have to be there.
+- ~~Grid (This will require some CSS stuff too. I won't add more than necessary, but _something_ will have to be there)~~
 
 <details>
 <summary>Goal YAML for View and Section</summary>
@@ -74,6 +72,16 @@ pieces:
 
 </details>
 
+### Results
+
+> [!NOTE]
+> I have excluded `Grid` from this PoC because I realized that it would require an entire scope for just itself, so it will be the next PoC.
+
+In [`0dd52ea`](https://github.com/philipostr/Piecewise/commit/0dd52ea0bc34da83755697a7e4f14053002516e1), there wasn't too much that needed to be done to support `View`s, and much less for `Section`s. Something interesting that needed to be implemented though was event unsubscribing. With the simple goal YAML above it wouldn't be much of an issue, but if we never remove event listeners, they will pile up and make the game very slow. Because the whole idea of `View`s is to remove pieces and add others, potentially repeatedly, we need to remove all the event listeners related to the pieces being removed.
+
+Thankfully, I had the forethought (rarely seen from me) to collect all the callbacks related to a single event, and jumble them all together into a single event listener at the end of each load function. Therefore, it was quite easy to collect removers for all these listeners and return them. Then, when a `View` would remove a piece, it would simply call the returned removers (packaged up into a nice convenient function) and voila!
+
+Something else that was small, but I think opens up Wisdom to some simple features later on that would have been nightmares otherwise, are allowing binding mutations to be done through functions, not just through standard variable assignment. This was useful for mutations to `View`s' index, which now call internal `swapView()` functions rather than doing some roundabout logic to assign a variable that triggers an event to achieve the same objective, or something like that.
 
 ---
 
