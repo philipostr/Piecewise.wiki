@@ -1,5 +1,29 @@
 # Static site generation
 
+## Concept 4 - Pieces as first-class objects
+
+_TODO_
+
+---
+
+
+
+## Concept 3 - Dynamic piece generation
+
+What if we want a dynamic amount of pieces depending on an integer state? We require some loop mechanism that generates pieces at runtime, dynamically, and is expressive enough to treat each piece as a separate object.
+
+This needs 4 things:
+1. The generated pieces can't all have the same ID, as that is not allowed in HTML
+1. Updating the "generator" state should cause the loop to regenerate itself (ideally efficiently)
+1. The generated pieces should be generalizable (i.e. a single piece config that gets used several times with potentially different values)
+1. The generated pieces should be a part of the loop's parent, whether or not the loop is implemented as a piece
+
+Furthermore, to visualize dynamic generation, I will also be implementing a `Layout` container piece (was mentioned in the previous PoC as `Grid`, is basically just a flexbox).
+
+---
+
+
+
 ## Concept 2 - Container pieces
 
 We have the simple pieces of buttons and text, but we need a way to group them. Whether it be to create grid-like systems, swapping systems, or even repeat generation systems, we should support it.
