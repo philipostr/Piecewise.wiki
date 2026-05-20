@@ -20,6 +20,53 @@ This needs 4 things:
 
 Furthermore, to visualize dynamic generation, I will also be implementing a `Layout` container piece (was mentioned in the previous PoC as `Grid`, is basically just a flexbox).
 
+<details>
+<summary>Goal YAML</summary>
+
+```yaml
+states:
+  - int:
+      id: number
+      initialValue: 1
+      maximum: 10
+data:
+pieces:
+  - Button:
+      id: 1
+      data:
+        text: |
+          bind
+          "Another one!"
+        onclick: |
+          callback
+          $>number + 1
+  - Layout:
+      id: 1
+      data:
+        place-x: space-evenly
+      pieces:
+        - Generator:
+            id: 1
+            data:
+              iterator: i
+              object: |
+                bind
+                [...Array($<number)]
+              type: index
+            pieces:
+              - Button:
+                  id: 2
+                  data:
+                    text: |
+                      bind
+                      i
+                    onclick: |
+                      callback
+                      alert("Clicked on " + i);
+```
+
+</details>
+
 ---
 
 
