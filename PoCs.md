@@ -67,6 +67,71 @@ pieces:
 
 </details>
 
+### Results
+
+In [`fef4e4d`](https://github.com/philipostr/Piecewise/commit/fef4e4d708067166404bceb47435bec2a2e049de), dynamic piece generation was successfully PoC'd with the use of a new `Generator` piece. It is different from other container pieces, because it can only contain a single child piece called a "base". Let's go through the success criteria:
+
+- [x] **Generated pieces can't have the same ID.** I realized that this must be true for all subtrees of a generated piece, since each of the sibling generated pieces would have similar subtrees. If I only give a unique ID to the direct generated piece but not to its subtree, things would still break. So now, all pieces are given sub-ids that they inherit from their parent, unless a new sub-id is created by the parent, which is just `Generator` (at least for now). 
+
+  The piece load functions are still given the same `<Piece>$<ID>` name, but now they have an extra parameter that defines its sub-id which it must use to identify the HTML element (which are now `<Piece>$<ID>$<Sub-ID>`). This allows us to use the same load function for sibling generated pieces, and still distinguish between their respective elements in the document.
+
+- [x] **Updating a `Generator` triggers a regeneration.** Because this is a PoC, I just made it reload the entire `Generator` from scratch, meaning that all the children, including the ones that are still present and unchanged, removed and reloaded. Not efficient certainly, but that's a task for later.
+
+- [x] **Generalizable base piece.** This was possible through a Wisdom-specific version of closures. Originally, I wanted to define the load function of the base piece as an actual closure inside the `Generator` load function, so that it would be able to capture the iterator and index variables from the loop. I scratched this idea however, because I thought it would get too messy if the base piece had a deep component tree, which would be difficult to read since it would all be in a nested function, but more importantly it would need to rebuild the entire closure again for every sibling, every time the `Generator` regenerates. Also, as a minor but still existent issue, the closure would capture _all_ the variables from the `Generator` load function, not just the 2 we actually care about.
+
+  Instead, I opted for another yet another new parameter to every load function: `inputs`. This is an object that inherits values that the parent wants it to inherit, no more and no less. It doesn't mean that the child has to use it, but it is available. Of course, this is only used by `Generator` to pass the index and iterator values to the base piece so that it could resolve to a unique piece from its "twins", but it is available for any future container pieces that need to pass things down for inheritance as well.
+
+- [x] **The generated pieces should be part of the `Generator`'s parent within the DOM.** The `Generator` is a piece in the logical sense, but it should not exist from a layout or visual perspective. For this, there was a very simple solution that I didn't know of before: [CSS `display: contents`](https://css-tricks.com/get-ready-for-display-contents/).
+
+The final config YAML also ended up differing slightly from the goal:
+
+<details>
+<summary>Result YAML</summary>
+
+```yaml
+states:
+  - int:
+      id: number
+      initialValue: 1
+      data:
+        maximum: 10
+data:
+pieces:
+  - Button:
+      id: 1
+      data:
+        text: |
+          bind
+          "Another one!"
+        onclick: |
+          callback
+          $>number + 1
+  - Layout:
+      id: 1
+      data:
+        place-x: space-evenly
+      pieces:
+        - Generator:
+            id: 1
+            data:
+              index: i
+              list: |
+                bind
+                [...Array($<number)]
+            base:
+              Button:
+                id: 2
+                data:
+                  text: |
+                    bind
+                    inputs.i
+                  onclick: |
+                    callback
+                    alert("Clicked on " + inputs.i);
+```
+
+</details>
+
 ---
 
 
