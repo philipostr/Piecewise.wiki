@@ -1,8 +1,16 @@
 # Static site generation
 
-## Concept 4 - Pieces as first-class objects
+## Concept 5 - Pieces as first-class objects
 
 _TODO_
+
+---
+
+
+
+## Concept 4 - Custom piece types
+
+There needs to be a way to have reusable piece types, similarly to how `Button` and `Layout` exist and can be used with different data (and children if a container) in order to make unique pieces. In the case of custom types, the designer would be able to define a template using primitive types or even other custom types, with "missing" data that would be filled in on a use-by-use basis.
 
 ---
 
