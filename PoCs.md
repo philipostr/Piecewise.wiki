@@ -12,6 +12,83 @@ _TODO_
 
 There needs to be a way to have reusable piece types, similarly to how `Button` and `Layout` exist and can be used with different data (and children if a container) in order to make unique pieces. In the case of custom types, the designer would be able to define a template using primitive types or even other custom types, with "missing" data that would be filled in on a use-by-use basis.
 
+I was also hoping for chances to, as much as possible, not increase the size of the main Wisdom config file too much. This is a very good moment to do so; definitions of custom piece types could be in their own files, or potentially grouped together in other files. The latter is potentially better, but I will do the former for now because it's simpler.
+
+<details>
+<summary>Goal YAMLs</summary>
+
+**Main config**
+```yaml
+data:
+pieces:
+  - Custom: 
+      id: first
+      type: CustomPiece
+      inputs:
+        initialValue: |
+          5
+        minimum: |
+          1
+        maximum: |
+          10
+  - Custom: 
+      id: first
+      type: CustomPiece
+      inputs:
+        initialValue: |
+          15
+        minimum: |
+          11
+        maximum: |
+          20
+```
+
+**`CustomPiece` definition**
+```yaml
+inputs:
+  initialValue:
+    type: bind
+    required: true
+  minimum:
+    type: bind
+  maximum:
+    type: bind
+
+base:
+  Layout:
+    states:
+      - int:
+          id: number
+          data:
+            initialValue: |
+              inputs.initialValue
+            minimum: |
+              inputs.minimum
+            maximum: |
+              inputs.maximum
+    data:
+      place-x: space-evenly
+    pieces:
+      - Button:
+          data:
+            text: |
+              "decrement"
+            onclick: |
+              $>number - 1
+      - Text:
+          data:
+            text: |
+              $<number
+      - Button:
+          data:
+            text: |
+              "increment"
+            onclick: |
+              $>number + 1
+```
+
+</details>
+
 ---
 
 
