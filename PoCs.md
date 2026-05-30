@@ -90,7 +90,7 @@ base:
 </details>
 
 ### Results
-In [bf6ca04](https://github.com/philipostr/Piecewise/commit/bf6ca0416fb95190e96f69edb21e09dfa59051c1), there were quite a few unexpected changes that were needed to have a clean and functional implementation:
+In [8999c4c](https://github.com/philipostr/Piecewise/commit/8999c4c87fd045fba0844252f67713afed0a03e6), there were quite a few unexpected changes that were needed to have a clean and functional implementation:
 
 1. I abolished state types. My initial reasoning for having it was that different types can have different data, for example integers could have a minimum and maximum value, strings could have a minimum and maximum length or only be within a pre-selected list of options, etc. However, I did have in mind that I wanted to support a `validate` callback that would let the user define anything that isn't possible with prebuilt data. So... why not just have the `validate` callback, and nothing else? I think it really simplifies things.
 
