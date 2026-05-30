@@ -89,6 +89,94 @@ base:
 
 </details>
 
+### Results
+In [bf6ca04](https://github.com/philipostr/Piecewise/commit/bf6ca0416fb95190e96f69edb21e09dfa59051c1), there were quite a few unexpected changes that were needed to have a clean and functional implementation:
+
+1. I abolished state types. My initial reasoning for having it was that different types can have different data, for example integers could have a minimum and maximum value, strings could have a minimum and maximum length or only be within a pre-selected list of options, etc. However, I did have in mind that I wanted to support a `validate` callback that would let the user define anything that isn't possible with prebuilt data. So... why not just have the `validate` callback, and nothing else? I think it really simplifies things.
+
+1. I added optional parameters for callback data. This makes it possible to support the state `validate` callback, where the callback will receive the new state value as input. I also allowed custom piece types to define parameters for their callback inputs, which makes them much more configurable and flexible.
+
+1. Pieces now entirely create themselves by mutating `parent.element`, rather than the parent doing it. This allowed for things like pieces also generating their own sub-ids, which was impossible before since a sub-id was required to be equivalent between the piece's `id` in the DOM (set by the parent), and the `id` that was queried by the piece itself. All pieces now have completely random sub-ids between each other now, instead of it being something inherited.
+
+1. I removed the `bind` and `callback` headers for dynamic string contexts. Because why have them? It's just unnecessary fluff, considering things are already set to be one or the other anyway, so the extra bit of validation doesn't really do anything. It only made sense when things could have been one or the other, but that's in the past.
+
+The implementation itself is not actually that complex aside from the multitude of changes shown above. The idea was that `wisdom` would read every YAML file under `dist/custom_piece_types/`, deserialize them into structs that define the type's base piece and inputs if any, and store them in a global registry that would be queried when the main game config would specify a custom type.
+
+A custom piece type is different from other pieces in that it is a piece in name only. No load functions are ever generated for the custom type itself, but rather its base piece. It is "transparent". The difference truly comes from how the base piece's load function gets _called_; an anonymous code block is built around the call site, to create an `inputs` object that will be passed to it. This is done so that input objects for different base piece loads, if multiple occur within the same parent, don't interfere with each other.
+
+<details>
+<summary>Result YAMLs</summary>
+
+**Main config**
+```yaml
+data:
+pieces:
+  - Custom: 
+      id: first
+      type: CustomPiece
+      inputs:
+        initialValue: |
+          5
+        validate: |
+          return newState >= 1 && newState <= 10
+  - Custom: 
+      id: first
+      type: CustomPiece
+      inputs:
+        initialValue: |
+          15
+        validate: |
+          return newState >= 11 && newState <= 20
+
+```
+
+**`CustomPiece` definition**
+```yaml
+inputs:
+  - bind:
+      id: initialValue
+      required: true
+  - callback:
+      id: validate
+      params: [newState]
+
+base:
+  Layout:
+    id: MyLayout
+    states:
+      - id: number
+        data:
+          initialValue: |
+            inputs.initialValue
+          validate: |
+            return inputs.validate(newState);
+    data:
+      placeX: space-evenly
+    pieces:
+      - Button:
+          id: 0
+          data:
+            text: |
+              "decrement"
+            onclick: |
+              $>number - 1
+      - Text:
+          id: thing
+          data:
+            text: |
+              $<number
+      - Button:
+          id: 1
+          data:
+            text: |
+              "increment"
+            onclick: |
+              $>number + 1
+
+```
+
+</details>
+
 ---
 
 
