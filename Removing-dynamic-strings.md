@@ -110,7 +110,7 @@ function load_Button$0(parent, inputs) {
         slf.element[prop] = value;
     };
     
-    logic_Button$0(Object.freeze(inputs, mutate_state, set_property));
+    logic_Button$0(Object.freeze(inputs), mutate_state, set_property);
 
     return () => {};
 }
