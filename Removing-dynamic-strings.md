@@ -17,11 +17,13 @@
 - Safer from wrong usage or code injections
 
 ## Changes that need to be made
-- [ ] Remove `load`'s local `unload` array, use only `slf.unload`
-- [ ] Change states from arrays of functions into objects with methods
-- [ ] Build a state function object with all 3 state methods for all in-scope states
-- [ ] Move all data callbacks to isolated `callback` functions (gets all states' `snapshot` and `mutate` through destructuring parameters)
-- [ ] Move all data bindings to isolated `bind` functions (gets all states' `snapshot`, `mutate`, and `bind` through destructuring parameters)
+- [x] Remove `load`'s local `unload` array, use only `slf.unload`
+- [x] Change states from arrays of functions into objects with methods
+- [x] Build a state function object with all 3 state methods for all in-scope states
+- [ ] Burn the dynamic string system to the ground!
+- [ ] Move all state inits to isolated `state` functions (gets all INHERITED states' `snapshot` through destructuring parameters)
+- [ ] Move all callback data to isolated `callback` functions (gets all states' `snapshot` and `mutate` through destructuring parameters)
+- [ ] Move all binding data to isolated `bind` functions (gets all states' `snapshot`, `mutate`, and `subscribe` through destructuring parameters)
 - [ ] Leave room for extra functions (pieces can implement a new optional `Piece` method)
 
 # Derivation (original, look at what changes must be made to understand the final idea)
