@@ -16,7 +16,15 @@
 - Provides a good precedent for future features (like subscribing to server events, rather than just state bindings)
 - Safer from wrong usage or code injections
 
-# Derivation
+## Changes that need to be made
+- [ ] Leave room for extra functions (pieces can implement a new optional `Piece` method)
+- [ ] Change states from arrays of functions into objects with methods
+- [ ] Build a state function object with all 3 state methods for all in-scope states
+- [ ] Move all data callbacks to isolated `callback` functions (gets all states' `snapshot` and `mutate` through destructuring parameters)
+- [ ] Move all data bindings to isolated `bind` functions (gets all states' `snapshot`, `mutate`, and `bind` through destructuring parameters)
+- [ ] Remove `load`'s local `unload` array, use only `slf.unload`
+
+# Derivation (original, look at what changes must be made to understand the final idea)
 
 Let's take the result JS load function of a regular button piece. It has been cleaned up to be easier to read, and does not include unnecessary parts for a button (e.g. unload).
 
