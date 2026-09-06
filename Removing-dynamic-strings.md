@@ -26,7 +26,8 @@
 - [ ] Move all binding data to isolated `bind` functions (gets all states' `snapshot`, `mutate`, and `subscribe` through destructuring parameters)
 - [ ] Leave room for extra functions (pieces can implement a new optional `Piece` method)
 
-# Derivation (original, look at what changes must be made to understand the final idea)
+# Derivation 
+*(Original, look at what changes must be made to understand the final idea)*
 
 Let's take the result JS load function of a regular button piece. It has been cleaned up to be easier to read, and does not include unnecessary parts for a button (e.g. unload).
 
