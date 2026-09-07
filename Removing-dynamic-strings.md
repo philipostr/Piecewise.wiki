@@ -23,7 +23,7 @@
 - [ ] Burn the dynamic string system to the ground!
 - [ ] Move all state inits to isolated `state` functions (gets all INHERITED states' `snapshot` through destructuring parameters)
 - [ ] Move all callback data to isolated `callback` functions (gets all states' `snapshot` and `mutate` through destructuring parameters)
-- [ ] Move all binding data to isolated `bind` functions (gets all states' `snapshot`, `mutate`, and `subscribe` through destructuring parameters)
+- [ ] Move all binding data to isolated `bind` functions (gets all states' `snapshot` and `subscribe` through destructuring parameters)
 - [ ] Leave room for extra functions (pieces can implement a new optional `Piece` method)
 
 # Derivation 
