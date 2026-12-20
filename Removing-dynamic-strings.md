@@ -24,6 +24,7 @@
 - [x] Move all state inits to isolated `state` functions (gets all INHERITED states' `snapshot` through destructuring parameters)
 - [x] Move all callback data to isolated `callback` functions (gets all states' snapshots and setters through destructuring parameters)
 - [x] Move all binding data to isolated `bind` functions (gets all states' snapshots through destructuring parameters)
+- [ ] Change custom type inputs into states so that they could be binded and subscribed to
 - [ ] Leave room for extra functions (pieces can implement a new optional `Piece` trait method)
 
 # Derivation 
