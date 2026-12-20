@@ -7,7 +7,7 @@
 - Hard to add more features/runes
 - More rigid to use
 
-**New (regular JS):** `mutate_number(snapshot_number() - 1)`
+**New (regular JS):** `$set_number($number - 1)`
 - More familiar API syntax
 - No extra parsing
 - Vanilla JS, so no changes to language specs are required
@@ -20,10 +20,10 @@
 - [x] Remove `load`'s local `unload` array, use only `slf.unload`
 - [x] Change states from arrays of functions into objects with methods
 - [x] Build a state function object with all 3 state methods for all in-scope states
-- [ ] Burn the dynamic string system to the ground!
+- [x] Burn the dynamic string system to the ground!
 - [ ] Move all state inits to isolated `state` functions (gets all INHERITED states' `snapshot` through destructuring parameters)
-- [ ] Move all callback data to isolated `callback` functions (gets all states' `snapshot` and `mutate` through destructuring parameters)
-- [ ] Move all binding data to isolated `bind` functions (gets all states' `snapshot` and `subscribe` through destructuring parameters)
+- [ ] Move all callback data to isolated `callback` functions (gets all states' snapshots and setters through destructuring parameters)
+- [ ] Move all binding data to isolated `bind` functions (gets all states' snapshots through destructuring parameters)
 - [ ] Leave room for extra functions (pieces can implement a new optional `Piece` trait method)
 
 # Derivation 
