@@ -7,7 +7,7 @@
 - Hard to add more features/runes
 - More rigid to use
 
-**New (regular JS):** `$set_number($number - 1)`
+**New (regular JS):** `$.set_number($.number - 1)`
 - More familiar API syntax
 - No extra parsing
 - Vanilla JS, so no changes to language specs are required
