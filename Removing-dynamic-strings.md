@@ -21,9 +21,9 @@
 - [x] Change states from arrays of functions into objects with methods
 - [x] Build a state function object with all 3 state methods for all in-scope states
 - [x] Burn the dynamic string system to the ground!
-- [ ] Move all state inits to isolated `state` functions (gets all INHERITED states' `snapshot` through destructuring parameters)
-- [ ] Move all callback data to isolated `callback` functions (gets all states' snapshots and setters through destructuring parameters)
-- [ ] Move all binding data to isolated `bind` functions (gets all states' snapshots through destructuring parameters)
+- [x] Move all state inits to isolated `state` functions (gets all INHERITED states' `snapshot` through destructuring parameters)
+- [x] Move all callback data to isolated `callback` functions (gets all states' snapshots and setters through destructuring parameters)
+- [x] Move all binding data to isolated `bind` functions (gets all states' snapshots through destructuring parameters)
 - [ ] Leave room for extra functions (pieces can implement a new optional `Piece` trait method)
 
 # Derivation 
